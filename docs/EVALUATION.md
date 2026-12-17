@@ -50,6 +50,7 @@ It does **not** establish statistical performance, reliability across prompts or
 The source snapshot was run locally after adding the separate Together endpoint adapter and its mocked integration tests:
 
 - `python -m pytest -q`: **64 passed, 1 skipped, 4 subtests passed**.
-- The Together tests use a mocked client. No live Together endpoint request was made.
+- The local run used a mocked Together client. No live Together endpoint request was made.
+- GitHub Actions subsequently completed successfully on commit `4de58dfb72c0050c15e71ff3099cb696b1183cac`: **64 passed, 4 subtests passed** (Python 3.11).
 - No live Hugging Face Space deployment was performed from this verification.
 - This is software test evidence only; it does not establish model quality, successful adapter loading, or live-provider availability.
