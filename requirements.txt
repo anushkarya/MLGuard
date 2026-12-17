@@ -1,1 +1,4 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+adaption==0.21.0
+gradio==6.33.1
+python-dotenv==1.2.4
+together>=3.0,<4
