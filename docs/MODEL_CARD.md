@@ -63,3 +63,9 @@ This smoke test demonstrates a successful end-to-end example only. It is not a s
 - Hosted inference transmits the experiment description to Adaption. Keep credentials and sensitive experiment data out of the description.
 - The local rule-based mode is a separate lightweight implementation and should not be represented as hosted-model inference.
 - No AutoScientist model training, fine-tuning, or model export has completed in the current challenge preparation. The training-only Adaption dataset expansion is still processing. The hosted model named above is inference-only and must not be described as a fine-tuned MLGuard model.
+
+## Adapter artifact and deployment status (17 December 2026)
+
+The project upload contains `model/adapter_config.json` but no trained PEFT checkpoint weights (such as `adapter_model.safetensors` or `adapter_model.bin`). The configuration names `togethercomputer/Qwen3.5-2B` as the base model, but that exact identifier has not been verified. It must be confirmed against the actual training run and checkpoint before deployment; do not substitute another base model without evidence.
+
+The Together backend added to this repository is an API client for an already deployed endpoint. It does not load or deploy adapter files. No live adapter inference or Space deployment is claimed. The integration tests use a mock endpoint only.
