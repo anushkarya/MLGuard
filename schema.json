@@ -1,0 +1,10 @@
+{
+  "prompt": "string",
+  "completion": "string containing a JSON object with issues and metric_checks",
+  "metadata": {
+    "id": "string",
+    "scenario_type": "string",
+    "template_family": "string",
+    "split": "pilot"
+  }
+}
