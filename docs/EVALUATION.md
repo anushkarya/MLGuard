@@ -44,3 +44,12 @@ No confusion matrix was supplied, so MetricMedic did not invent a calculation fr
 It demonstrates that one end-to-end browser submission completed using the configured hosted inference mode, produced a supported issue label for this example, returned empty metric checks in the absence of a confusion matrix, and passed canonical schema validation.
 
 It does **not** establish statistical performance, reliability across prompts or categories, calibration, robustness, cost, latency, or superiority to a baseline. It does not establish that all five taxonomy categories have been experimentally validated. It was inference only; no model training or fine-tuning occurred.
+
+## Additional software verification — 17 December 2026
+
+The source snapshot was run locally after adding the separate Together endpoint adapter and its mocked integration tests:
+
+- `python -m pytest -q`: **64 passed, 1 skipped, 4 subtests passed**.
+- The Together tests use a mocked client. No live Together endpoint request was made.
+- No live Hugging Face Space deployment was performed from this verification.
+- This is software test evidence only; it does not establish model quality, successful adapter loading, or live-provider availability.
