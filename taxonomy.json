@@ -1,0 +1,20 @@
+{
+  "pipeline_issue_labels": [
+    "TARGET_LEAKAGE",
+    "PREPROCESSING_LEAKAGE",
+    "TEMPORAL_LEAKAGE",
+    "DUPLICATE_CONTAMINATION",
+    "INVALID_SPLIT"
+  ],
+  "valid_case_label": "NO_ISSUE",
+  "metric_check_fields": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1"
+  ],
+  "output_schema": {
+    "issues": "array of zero or more pipeline issue labels",
+    "metric_checks": "array of objects with field, reported, correct"
+  }
+}
