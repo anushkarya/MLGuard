@@ -146,7 +146,7 @@ class AdaptionInferenceBackend:
                               "calculates metrics. No markdown or prose."),
                 input=experiment,
                 temperature=0,
-                max_output_tokens=1200,
+                max_output_tokens=2500,
                 timeout=self.timeout,
                 store=False,
             )
