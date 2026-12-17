@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10110f"><title>MLGuard // Experiment Integrity</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="MLGuard home"><span class="mark">✣</span> MLGUARD<span class="slashes">//</span></a>
+    <nav><a href="#submit">Experiments</a><a href="#results">Audits</a><a href="#how">LeakHunter</a><a href="#how">MetricMedic</a></nav>
+    <div class="mode"><i></i><span id="mode-label">Checking inference mode</span></div>
+  </header>
+  <main id="top">
+    <section class="hero" id="submit">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="square"></span> MODEL INTEGRITY / LOCAL AUDIT SYSTEM</p>
+        <h1>TRUST NOTHING.<br><em>TEST EVERYTHING.</em></h1>
+        <p class="lede">Machine learning experiments deserve more than reported numbers.<br>Inspect the methodology. Verify the metrics.</p>
+      </div>
+      <div class="orb-wrap" aria-hidden="true"><canvas id="particle-art"></canvas><span class="orb-label">SIGNAL / 01</span></div>
+      <form id="audit-form" class="submit-panel">
+        <div class="panel-head"><div><span class="lime-slash">//</span> SUBMIT EXPERIMENT</div><span class="mono muted">TEXT INPUT · MAX 20,000 CHAR</span></div>
+        <div id="access-panel" class="access-panel hidden">
+          <label for="access-token">SPACE REVIEWER ACCESS TOKEN</label>
+          <input id="access-token" type="password" autocomplete="off" spellcheck="false" placeholder="Enter the token provided by the Space owner">
+          <small>This is a separate app access token. Never enter an Adaption API key here.</small>
+        </div>
+        <p id="live-unavailable" class="live-unavailable hidden" role="status"></p>
+        <label class="sr-only" for="description">Experiment description</label>
+        <textarea id="description" maxlength="20000" placeholder="Describe the target, features, data split, preprocessing and reported metrics…" required></textarea>
+        <div class="form-foot"><span id="char-count" class="mono muted">0 / 20,000</span><button type="submit" id="run-button">RUN AUDIT <span>↗</span></button></div>
+        <div class="tool-line"><span><b>01</b> LeakHunter <small>methodology checks</small></span><span><b>02</b> MetricMedic <small>deterministic verification</small></span></div>
+      </form>
+      <div class="demo-panel"><button type="button" id="demo-button">VIEW PRECOMPUTED DEMO ↗</button><span class="mono muted">PUBLIC SAMPLE · NO LIVE INFERENCE</span></div>
+    </section>
+    <section id="progress" class="progress-section hidden" aria-live="polite">
+      <div class="section-kicker">// PROCESSING</div><div class="progress-title"><h2>AUDIT IN PROGRESS<span class="blink">_</span></h2><span class="mono muted" id="progress-state">REQUEST SENT</span></div>
+      <div class="stage-grid"><div class="stage" data-stage="0"><span>01</span><strong>Parse description</strong><small>Reading experiment details</small></div><div class="stage" data-stage="1"><span>02</span><strong>Run LeakHunter</strong><small>Checking methodology</small></div><div class="stage" data-stage="2"><span>03</span><strong>Run MetricMedic</strong><small>Recalculating reported metrics</small></div><div class="stage" data-stage="3"><span>04</span><strong>Aggregate findings</strong><small>Combining audit results</small></div><div class="stage" data-stage="4"><span>05</span><strong>Validate output</strong><small>Checking canonical JSON</small></div></div>
+    </section>
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="results-heading"><div><div class="section-kicker">// AUDIT REPORT <span id="audit-ref" class="lime"></span></div><h2 id="result-title">FINDINGS</h2></div><button class="copy-button" id="copy-json">COPY JSON ↗</button></div>
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+      <p id="demo-banner" class="demo-banner hidden">PRECOMPUTED DEMO RESULT · NO LIVE INFERENCE REQUEST WAS MADE</p>
+      <div id="result-body" class="hidden">
+        <div class="summary-grid">
+          <div class="status-block" id="status-block"><span class="mono">AUDIT STATUS</span><strong id="status-text">—</strong><small id="status-detail"></small></div>
+          <div class="stat"><span>ISSUES FOUND</span><strong id="issue-count">0</strong></div><div class="stat"><span>METRIC CHECKS</span><strong id="metric-count">0</strong></div>
+          <div class="stat inference-stat"><span>INFERENCE MODE</span><strong id="inference-mode">—</strong></div>
+        </div>
+        <div class="report-grid">
+          <section class="report-section"><div class="section-title"><span>01 / LEAKHUNTER</span><span class="mono muted">METHODOLOGY</span></div><div id="issues-list" class="issue-list"></div></section>
+          <section class="report-section"><div class="section-title"><span>02 / METRICMEDIC</span><span class="mono muted">BINARY METRICS</span></div><div id="metrics-list"></div><p id="metric-empty" class="empty-note hidden">No complete confusion matrix and reported metrics were found. No metric values were inferred.</p></section>
+        </div>
+        <details class="json-details"><summary>CANONICAL JSON OUTPUT <span>+</span></summary><div class="json-toolbar"><span class="mono muted">SCHEMA VALIDATED</span><button id="copy-inline" class="text-button">COPY</button></div><pre id="json-output"></pre></details>
+      </div>
+    </section>
+    <section id="how" class="how-section"><div class="section-kicker">// TWO INDEPENDENT CHECKS</div><div class="how-grid"><div><span class="index">01</span><h3>LeakHunter</h3><p>Flags supported signs of target, preprocessing, temporal and duplicate leakage, plus invalid split strategies.</p></div><div><span class="index">02</span><h3>MetricMedic</h3><p>Recomputes accuracy, precision, recall and F1 from an explicit confusion matrix. Missing values stay missing.</p></div><div class="how-note"><span class="lime">!</span> Findings are limited by the inference mode shown above. Review critical decisions against the source experiment.</div></div></section>
+  </main>
+  <footer><span>MLGUARD// EXPERIMENT INTEGRITY</span><span class="mono">LOCAL AUDIT · NO TRAINING RUN</span></footer>
+  <script src="/app.js" defer></script>
+</body></html>
