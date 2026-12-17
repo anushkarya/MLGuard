@@ -1,5 +1,27 @@
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+
+# Python tooling
 __pycache__/
 *.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local datasets and training artifacts
+dataset.csv
+pilot.jsonl
+output/
+outputs/
+runs/
+checkpoints/
+model/adapter_model.safetensors
+model/adapter_model.bin
