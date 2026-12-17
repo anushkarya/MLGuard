@@ -19,6 +19,7 @@ from .leak_hunter import (
     KeywordLeakHunter,
     sanitize_diagnostics,
 )
+from .together_backend import TogetherInferenceBackend
 from .pipeline import InvalidModelOutputError, MLGuardPipeline
 from .schema import validate_result
 from .security import SlidingWindowRateLimiter
@@ -55,7 +56,7 @@ def auth_configured() -> bool:
 def live_status() -> dict[str, Any]:
     try:
         mode = config.resolve_inference_mode()
-        model = os.getenv("ADAPTION_MODEL") if mode == "adaption" else None
+        model = (os.getenv("ADAPTION_MODEL") if mode == "adaption" else os.getenv("MLGUARD_MODEL") if mode == "together" else None)
         available, error = True, None
     except InferenceConfigurationError:
         mode, model, available = "unavailable", None, False
@@ -87,7 +88,7 @@ def demo_payload() -> dict[str, Any]:
 
 def _make_pipeline():
     mode = config.resolve_inference_mode()
-    backend = AdaptionInferenceBackend() if mode == "adaption" else KeywordLeakHunter()
+    backend = (AdaptionInferenceBackend() if mode == "adaption" else TogetherInferenceBackend() if mode == "together" else KeywordLeakHunter())
     return MLGuardPipeline(backend), backend, mode
 
 
@@ -132,7 +133,7 @@ def analyze_description(description: str, *, pipeline_factory: Callable[[], Any]
     try:
         pipeline, backend, mode = (pipeline_factory or _make_pipeline)()
         result = validate_result(pipeline.analyze(description))
-        metadata = backend.last_metadata if mode == "adaption" else {
+        metadata = backend.last_metadata if mode in {"adaption", "together"} else {
             "response_status": "local", "latency_ms": None, "token_usage": None,
         }
         body = {
@@ -148,11 +149,12 @@ def analyze_description(description: str, *, pipeline_factory: Callable[[], Any]
     except InferenceConfigurationError:
         return AuditReply(503, {
             "code": "INFERENCE_UNAVAILABLE",
-            "error": "Live Adaption inference is unavailable. Check Space configuration.",
+            "error": "Live inference is unavailable. Check provider secrets and endpoint configuration.",
         })
     except AdaptionInferenceError as exc:
-        safe = sanitize_diagnostics(exc.diagnostics, os.getenv("ADAPTION_API_KEY", ""), description)
-        logger.warning("Adaption audit failed: %s", json.dumps(safe, ensure_ascii=True, sort_keys=True))
+        provider_key = os.getenv("TOGETHER_API_KEY", "") if mode == "together" else os.getenv("ADAPTION_API_KEY", "")
+        safe = sanitize_diagnostics(exc.diagnostics, provider_key, description)
+        logger.warning("%s audit failed: %s", mode, json.dumps(safe, ensure_ascii=True, sort_keys=True))
         return AuditReply(502, {"code": exc.code, "error": exc.public_message})
     except (InvalidModelOutputError, RuntimeError, ValueError):
         return AuditReply(502, {
