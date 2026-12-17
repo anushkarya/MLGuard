@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from mlguard.gradio_server import main
+from mlguard.gradio_server import app as demo, main
 
 
 if __name__ == "__main__":
