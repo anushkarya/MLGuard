@@ -92,7 +92,7 @@ class TogetherInferenceBackend:
                 messages=[{
                     "role": "user",
                     "content": TRAINING_COMPATIBLE_INSTRUCTION
-                    + "\\n\\nExperiment:\\n" + experiment.strip(),
+                    + "\n\nExperiment:\n" + experiment.strip(),
                 }],
                 temperature=0,
                 max_tokens=600,
